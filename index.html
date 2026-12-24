@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <!-- 網站放在子路徑時，建置要加上 --base-href，例如 /campus-coin/ -->
+  <base href="/campus-coin/">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusCoin 校園記帳">
+  <!-- 個人記帳工具，不需要出現在搜尋結果 -->
+  <meta name="robots" content="noindex">
+
+  <!-- iPhone「加入主畫面」後的名稱、圖示與狀態列 -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CampusCoin">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>CampusCoin 校園記帳</title>
+  <meta name="theme-color" content="#FFEBC8">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* 沒有設定 viewport-fit=cover，所以 iOS 會讓畫面避開瀏海與底部橫條，
+       空出來的地方顯示這個底色，和 App 的分頁列一致。 */
+    html, body { margin: 0; background: #FFD994; }
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      background: #FFEBC8; color: #4A2A12; font: 17px sans-serif;
+    }
+    #loading img { width: 96px; height: 96px; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <img src="icons/Icon-192.png" alt="">
+    <div>CampusCoin 載入中…</div>
+  </div>
+  <script>
+    // 記帳資料存在瀏覽器裡，請瀏覽器盡量不要自動清掉。
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(function () {});
+    }
+    // App 畫出第一個畫面後，移除載入畫面。
+    window.addEventListener('flutter-first-frame', function () {
+      var loading = document.getElementById('loading');
+      if (loading) loading.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
